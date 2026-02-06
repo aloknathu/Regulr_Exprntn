@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Comment Number Checker</title>
+</head>
+<body>
+    <p id="dem1"></p>
+    <p id="dem2"></p>
+
+<script>
+function checkAndReplaceNumbers(comment) {
+
+    let regex = /\d+/g;
+
+
+    let hasNumber = regex.test(comment);
+
+
+    let updatedComment = comment.replace(regex, "NUMBER");
+
+
+    return {
+        numberFound: hasNumber,
+        updatedComment: updatedComment
+    };
+}
+
+
+let comment = "My son is 12 years old. Our flat number is 45 and contact is 9876543210.";
+document.getElementById("dem1").innerHTML=comment;
+
+
+let result = checkAndReplaceNumbers(comment);
+
+
+console.log("Number Found:", result.numberFound);
+console.log("Updated Comment:", result.updatedComment);
+document.getElementById("dem2").innerHTML=result.updatedComment;
+</script>
+
+</body>
+</html>
